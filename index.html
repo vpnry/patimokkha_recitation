@@ -172,7 +172,7 @@
       .container {
         max-width: 800px;
         margin: 30px auto;
-        padding: 0 20px;
+        padding: 0 20px 40vh;
         font-size: var(--font-size, 1.25rem);
       }
       .segment {
@@ -213,6 +213,10 @@
         color: var(--correct);
         border-bottom-color: var(--correct);
         background: transparent;
+      }
+      input.cloze.revealed,
+      input.cloze.revealed:focus {
+        border-bottom: none;
       }
       input.cloze.incorrect {
         color: var(--incorrect);
@@ -300,6 +304,76 @@
         width: 16px;
         height: 16px;
         fill: currentColor;
+      }
+      .scroll-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--panel-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        font-family: sans-serif;
+      }
+      .pill-step {
+        width: 32px;
+        height: 34px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-color);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pill-step:hover {
+        background: var(--btn-hover);
+      }
+      .pill-play {
+        height: 36px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--btn-bg);
+        color: var(--text-color);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .pill-play:hover {
+        background: var(--btn-hover);
+      }
+      .pill-play[aria-pressed="true"] {
+        background: var(--correct);
+        color: #fff;
+        border-color: transparent;
+      }
+      .pill-play svg {
+        width: 15px;
+        height: 15px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+      .pill-play .icon-pause {
+        display: none;
+      }
+      .pill-play[aria-pressed="true"] .icon-play {
+        display: none;
+      }
+      .pill-play[aria-pressed="true"] .icon-pause {
+        display: block;
       }
       @media (max-width: 600px) {
         .fab-container {
@@ -2253,6 +2327,18 @@
         />
         <span id="font-size-val">20px</span>
       </div>
+      <div class="slider-container" title="Auto-Scroll Speed">
+        <label for="scroll-speed">Scroll Speed:</label>
+        <input
+          type="range"
+          id="scroll-speed"
+          min="5"
+          max="150"
+          value="32"
+          step="1"
+        />
+        <span id="scroll-speed-slider-val">32 px/s</span>
+      </div>
       <div class="color-setting" title="Text Color">
         <label for="text-color">Text Color:</label>
         <input type="color" id="text-color" value="#222222" />
@@ -2326,6 +2412,42 @@
         </svg>
         <span>Reveal All</span>
       </button>
+      <div class="scroll-pill" role="region" aria-label="Auto-scroll controls">
+        <button
+          class="pill-step"
+          id="scroll-slower"
+          type="button"
+          aria-label="Decrease scroll speed"
+          title="Slower (-)"
+        >
+          &minus;
+        </button>
+        <button
+          class="pill-play"
+          id="scroll-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Start auto-scroll"
+          title="Auto-scroll (Space)"
+        >
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+          <span id="scroll-speed-val">32 px/s</span>
+        </button>
+        <button
+          class="pill-step"
+          id="scroll-faster"
+          type="button"
+          aria-label="Increase scroll speed"
+          title="Faster (+)"
+        >
+          +
+        </button>
+      </div>
     </div>
 
     <div class="container" id="text-container">
@@ -35318,21 +35440,295 @@
       let pendingRestoreScrollY = null;
       let currentScript = "ro";
       let fontSize = 20;
+      let scrollSpeed = 32;
       let customTextColor = null;
       let customBgColor = null;
       let customClozeBgColor = null;
 
       function applyFontSize(size, updateInput = true) {
-        fontSize = parseInt(size, 10) || 20;
-        document.documentElement.style.setProperty(
-          "--font-size",
-          fontSize + "px",
+        withScrollResync(() => {
+          fontSize = parseInt(size, 10) || 20;
+          document.documentElement.style.setProperty(
+            "--font-size",
+            fontSize + "px",
+          );
+          const valSpan = document.getElementById("font-size-val");
+          if (valSpan) valSpan.textContent = fontSize + "px";
+          const rangeInput = document.getElementById("font-size");
+          if (updateInput && rangeInput) rangeInput.value = fontSize;
+          autoSizeAllInputs();
+        });
+      }
+
+      function applyScrollSpeed(speed, updateInput = true) {
+        const parsed = parseInt(speed, 10);
+        scrollSpeed = Math.max(
+          5,
+          Math.min(150, Number.isFinite(parsed) ? parsed : 32),
         );
-        const valSpan = document.getElementById("font-size-val");
-        if (valSpan) valSpan.textContent = fontSize + "px";
-        const rangeInput = document.getElementById("font-size");
-        if (updateInput && rangeInput) rangeInput.value = fontSize;
-        autoSizeAllInputs();
+        const label = scrollSpeed + " px/s";
+        const pillVal = document.getElementById("scroll-speed-val");
+        if (pillVal) pillVal.textContent = label;
+        const sliderVal = document.getElementById("scroll-speed-slider-val");
+        if (sliderVal) sliderVal.textContent = label;
+        const rangeInput = document.getElementById("scroll-speed");
+        if (updateInput && rangeInput) rangeInput.value = scrollSpeed;
+      }
+
+      function setScrollSpeed(val, updateInput = true) {
+        applyScrollSpeed(val, updateInput);
+        if (scrollAnim) {
+          const rate = scrollSpeed / BASE_SCROLL_SPEED;
+          if (typeof scrollAnim.updatePlaybackRate === "function") {
+            scrollAnim.updatePlaybackRate(rate);
+          } else {
+            scrollAnim.playbackRate = rate;
+          }
+        }
+        saveState();
+      }
+
+      // Auto-scroll (GPU compositor WAAPI) + Wake Lock
+      const BASE_SCROLL_SPEED = 60;
+      let isScrolling = false;
+      let scrollAnim = null;
+      let scrollStartY = 0;
+      let scrollDist = 0;
+      let scrollDuration = 0;
+      let isTouching = false;
+      let resumeTimer = null;
+      let ignoreScrollEvents = false;
+      let fallbackRafId = null;
+      let fallbackLastTs = 0;
+      let fallbackVirtualY = 0;
+      let wakeLock = null;
+
+      async function acquireWakeLock() {
+        if (!("wakeLock" in navigator) || document.hidden) return;
+        try {
+          if (!wakeLock) {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeLock.addEventListener("release", () => {
+              wakeLock = null;
+            });
+          }
+        } catch (e) {}
+      }
+
+      function releaseWakeLock() {
+        if (wakeLock) {
+          try {
+            wakeLock.release();
+          } catch (e) {}
+          wakeLock = null;
+        }
+      }
+
+      function updateScrollButton() {
+        const btn = document.getElementById("scroll-toggle");
+        if (!btn) return;
+        btn.setAttribute("aria-pressed", isScrolling ? "true" : "false");
+        btn.setAttribute(
+          "aria-label",
+          isScrolling ? "Pause auto-scroll" : "Start auto-scroll",
+        );
+      }
+
+      function getMaxScrollY() {
+        return Math.max(
+          0,
+          document.documentElement.scrollHeight - window.innerHeight,
+        );
+      }
+
+      function clearResumeTimer() {
+        if (resumeTimer !== null) {
+          clearTimeout(resumeTimer);
+          resumeTimer = null;
+        }
+      }
+
+      function cancelFallbackScroll() {
+        if (fallbackRafId !== null) {
+          cancelAnimationFrame(fallbackRafId);
+          fallbackRafId = null;
+        }
+        fallbackLastTs = 0;
+      }
+
+      function getLiveOffset() {
+        const container = document.getElementById("text-container");
+        if (container) {
+          const tf = getComputedStyle(container).transform;
+          if (tf && tf !== "none") {
+            let ty = NaN;
+            if (tf.indexOf("matrix3d(") === 0) {
+              const parts3d = tf.slice(9, -1).split(",");
+              if (parts3d.length === 16) ty = parseFloat(parts3d[13]);
+            } else if (tf.indexOf("matrix(") === 0) {
+              const parts2d = tf.slice(7, -1).split(",");
+              if (parts2d.length === 6) ty = parseFloat(parts2d[5]);
+            }
+            if (Number.isFinite(ty)) {
+              return Math.max(0, Math.min(scrollDist, -ty));
+            }
+          }
+        }
+        if (scrollAnim && scrollDuration > 0) {
+          const ct = Number(scrollAnim.currentTime || 0);
+          if (Number.isFinite(ct)) {
+            return Math.max(
+              0,
+              Math.min(scrollDist, (ct / scrollDuration) * scrollDist),
+            );
+          }
+        }
+        return 0;
+      }
+
+      function commitAnimToScroll(preserveBrowserScroll) {
+        const container = document.getElementById("text-container");
+        if (!scrollAnim) {
+          if (container) {
+            container.style.transform = "";
+            container.style.willChange = "";
+          }
+          return;
+        }
+        const liveOffset = getLiveOffset();
+        const targetY = Math.min(
+          getMaxScrollY(),
+          Math.max(0, scrollStartY + liveOffset),
+        );
+        const anim = scrollAnim;
+        scrollAnim = null;
+        anim.onfinish = null;
+        anim.cancel();
+        if (container) {
+          container.style.transform = "";
+          container.style.willChange = "";
+        }
+        if (!preserveBrowserScroll) {
+          ignoreScrollEvents = true;
+          window.scrollTo({ top: targetY, behavior: "instant" });
+          requestAnimationFrame(() => {
+            ignoreScrollEvents = false;
+          });
+        }
+      }
+
+      function fallbackStep(ts) {
+        if (!isScrolling || scrollAnim) return;
+        if (!fallbackLastTs) fallbackLastTs = ts;
+        const dt = Math.min((ts - fallbackLastTs) / 1000, 0.1);
+        fallbackLastTs = ts;
+        if (!isTouching) {
+          const maxY = getMaxScrollY();
+          fallbackVirtualY = Math.min(maxY, fallbackVirtualY + scrollSpeed * dt);
+          ignoreScrollEvents = true;
+          window.scrollTo({ top: fallbackVirtualY, behavior: "instant" });
+          ignoreScrollEvents = false;
+          if (fallbackVirtualY >= maxY - 1) {
+            stopAutoScroll();
+            return;
+          }
+        }
+        fallbackRafId = requestAnimationFrame(fallbackStep);
+      }
+
+      function launchScrollAnimation() {
+        const container = document.getElementById("text-container");
+        if (!isScrolling || isTouching || !container) return;
+        commitAnimToScroll(false);
+        cancelFallbackScroll();
+
+        scrollStartY = window.scrollY;
+        const maxY = getMaxScrollY();
+        scrollDist = maxY - scrollStartY;
+        if (scrollDist <= 1) {
+          stopAutoScroll();
+          return;
+        }
+
+        if (typeof container.animate === "function") {
+          scrollDuration = (scrollDist / BASE_SCROLL_SPEED) * 1000;
+          container.style.willChange = "transform";
+          const anim = container.animate(
+            [
+              { transform: "translate3d(0, 0px, 0)" },
+              { transform: "translate3d(0, " + -scrollDist + "px, 0)" },
+            ],
+            {
+              duration: scrollDuration,
+              easing: "linear",
+              fill: "forwards",
+            },
+          );
+          const rate = scrollSpeed / BASE_SCROLL_SPEED;
+          if (typeof anim.updatePlaybackRate === "function") {
+            anim.updatePlaybackRate(rate);
+          } else {
+            anim.playbackRate = rate;
+          }
+          anim.onfinish = () => {
+            if (scrollAnim !== anim) return;
+            commitAnimToScroll(false);
+            stopAutoScroll();
+          };
+          scrollAnim = anim;
+        } else {
+          fallbackVirtualY = scrollStartY;
+          fallbackLastTs = 0;
+          fallbackRafId = requestAnimationFrame(fallbackStep);
+        }
+      }
+
+      function scheduleResume(delayMs) {
+        clearResumeTimer();
+        if (!isScrolling || isTouching) return;
+        resumeTimer = setTimeout(() => {
+          resumeTimer = null;
+          launchScrollAnimation();
+        }, delayMs);
+      }
+
+      function withScrollResync(fn) {
+        const wasActive =
+          isScrolling && (scrollAnim !== null || fallbackRafId !== null);
+        if (wasActive) {
+          commitAnimToScroll(false);
+          cancelFallbackScroll();
+        }
+        fn();
+        if (wasActive) {
+          launchScrollAnimation();
+        }
+      }
+
+      function stopAutoScroll() {
+        clearResumeTimer();
+        cancelFallbackScroll();
+        commitAnimToScroll(false);
+        if (!isScrolling) return;
+        isScrolling = false;
+        updateScrollButton();
+        releaseWakeLock();
+      }
+
+      function startAutoScroll() {
+        if (isScrolling) return;
+        if (window.scrollY >= getMaxScrollY() - 2) {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        isScrolling = true;
+        updateScrollButton();
+        acquireWakeLock();
+        launchScrollAnimation();
+      }
+
+      function toggleAutoScroll() {
+        if (isScrolling) stopAutoScroll();
+        else startAutoScroll();
       }
 
       function applyTextColor(color, updateInput = true) {
@@ -35472,61 +35868,65 @@
 
       function changeScript(newScript) {
         if (newScript === currentScript) return;
-        const container = document.getElementById("text-container");
+        withScrollResync(() => {
+          const container = document.getElementById("text-container");
 
-        const walker = document.createTreeWalker(
-          container,
-          NodeFilter.SHOW_TEXT,
-          null,
-          false,
-        );
-        const textNodes = [];
-        let node;
-        while ((node = walker.nextNode())) {
-          if (node.nodeValue.trim().length > 0) {
-            textNodes.push(node);
+          const walker = document.createTreeWalker(
+            container,
+            NodeFilter.SHOW_TEXT,
+            null,
+            false,
+          );
+          const textNodes = [];
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.nodeValue.trim().length > 0) {
+              textNodes.push(node);
+            }
           }
-        }
 
-        textNodes.forEach((n) => {
-          n.nodeValue = fromMixThisPaliScr(n.nodeValue, newScript);
-        });
+          textNodes.forEach((n) => {
+            n.nodeValue = fromMixThisPaliScr(n.nodeValue, newScript);
+          });
 
-        document.querySelectorAll(".hideable, input.cloze").forEach((el) => {
-          if (el.dataset.word)
-            el.dataset.word = fromMixThisPaliScr(el.dataset.word, newScript);
-          if (el.dataset.context)
-            el.dataset.context = fromMixThisPaliScr(
-              el.dataset.context,
-              newScript,
-            );
-          if (el.dataset.answer)
-            el.dataset.answer = fromMixThisPaliScr(
-              el.dataset.answer,
-              newScript,
-            );
-          if (el.tagName === "INPUT") {
-            if (el.value) el.value = fromMixThisPaliScr(el.value, newScript);
-            if (el.placeholder)
-              el.placeholder = fromMixThisPaliScr(el.placeholder, newScript);
-            if (el.getAttribute("aria-label"))
-              el.setAttribute(
-                "aria-label",
-                fromMixThisPaliScr(el.getAttribute("aria-label"), newScript),
+          document.querySelectorAll(".hideable, input.cloze").forEach((el) => {
+            if (el.dataset.word)
+              el.dataset.word = fromMixThisPaliScr(el.dataset.word, newScript);
+            if (el.dataset.context)
+              el.dataset.context = fromMixThisPaliScr(
+                el.dataset.context,
+                newScript,
               );
-          }
-        });
+            if (el.dataset.answer)
+              el.dataset.answer = fromMixThisPaliScr(
+                el.dataset.answer,
+                newScript,
+              );
+            if (el.tagName === "INPUT") {
+              if (el.value) el.value = fromMixThisPaliScr(el.value, newScript);
+              if (el.placeholder)
+                el.placeholder = fromMixThisPaliScr(el.placeholder, newScript);
+              if (el.getAttribute("aria-label"))
+                el.setAttribute(
+                  "aria-label",
+                  fromMixThisPaliScr(el.getAttribute("aria-label"), newScript),
+                );
+            }
+          });
 
-        currentScript = newScript;
-        document.getElementById("script-select").value = currentScript;
-        autoSizeAllInputs();
-        saveState();
+          currentScript = newScript;
+          document.getElementById("script-select").value = currentScript;
+          autoSizeAllInputs();
+          saveState();
+        });
       }
 
       function init() {
         bindEvents();
         isRestoring = true;
         restoreState();
+        applyScrollSpeed(scrollSpeed, true);
+        updateScrollButton();
         setupSentenceMode();
         autoSizeAllInputs();
         if (document.fonts) {
@@ -35563,13 +35963,107 @@
           if (e.ctrlKey && e.key.toLowerCase() === "r") {
             e.preventDefault();
             reshuffle();
+            return;
           }
           if (e.ctrlKey && e.key.toLowerCase() === "h") {
             e.preventDefault();
             toggleAnswers();
+            return;
           }
-          if (e.key === "Escape") closeMenu();
+          if (e.key === "Escape") {
+            closeMenu();
+            return;
+          }
+          const tag =
+            e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+          if (
+            tag === "input" ||
+            tag === "textarea" ||
+            tag === "select" ||
+            (e.target && e.target.isContentEditable)
+          ) {
+            return;
+          }
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+          if (e.code === "Space") {
+            e.preventDefault();
+            toggleAutoScroll();
+          } else if (e.key === "-" || e.key === "[") {
+            e.preventDefault();
+            setScrollSpeed(scrollSpeed - 4);
+          } else if (e.key === "=" || e.key === "+" || e.key === "]") {
+            e.preventDefault();
+            setScrollSpeed(scrollSpeed + 4);
+          }
         });
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible" && isScrolling) {
+            acquireWakeLock();
+          }
+        });
+
+        window.addEventListener(
+          "wheel",
+          () => {
+            if (!isScrolling) return;
+            if (scrollAnim) commitAnimToScroll(false);
+            cancelFallbackScroll();
+            scheduleResume(300);
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          "touchstart",
+          () => {
+            isTouching = true;
+            if (!isScrolling) return;
+            if (scrollAnim) commitAnimToScroll(false);
+            cancelFallbackScroll();
+            clearResumeTimer();
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          "touchend",
+          () => {
+            isTouching = false;
+            if (isScrolling) scheduleResume(250);
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          "touchcancel",
+          () => {
+            isTouching = false;
+            if (isScrolling) scheduleResume(250);
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!isScrolling || ignoreScrollEvents) return;
+            if (scrollAnim) {
+              commitAnimToScroll(true);
+              scheduleResume(300);
+            } else if (fallbackRafId !== null) {
+              fallbackVirtualY = window.scrollY;
+            }
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          "resize",
+          () => {
+            if (!isScrolling) return;
+            if (scrollAnim) commitAnimToScroll(false);
+            cancelFallbackScroll();
+            scheduleResume(150);
+          },
+          { passive: true },
+        );
 
         document.addEventListener("click", (e) => {
           const toolbar = document.getElementById("toolbar");
@@ -35624,6 +36118,30 @@
         document.getElementById("font-size").addEventListener("change", () => {
           saveState();
         });
+
+        document
+          .getElementById("scroll-speed")
+          .addEventListener("input", (e) => {
+            setScrollSpeed(e.target.value, false);
+          });
+        document
+          .getElementById("scroll-toggle")
+          .addEventListener("click", (e) => {
+            toggleAutoScroll();
+            e.currentTarget.blur();
+          });
+        document
+          .getElementById("scroll-slower")
+          .addEventListener("click", (e) => {
+            setScrollSpeed(scrollSpeed - 4);
+            e.currentTarget.blur();
+          });
+        document
+          .getElementById("scroll-faster")
+          .addEventListener("click", (e) => {
+            setScrollSpeed(scrollSpeed + 4);
+            e.currentTarget.blur();
+          });
 
         document.getElementById("text-color").addEventListener("input", (e) => {
           applyTextColor(e.target.value, false);
@@ -35734,21 +36252,23 @@
       }
 
       function reshuffle() {
-        document.querySelectorAll("input.cloze").forEach((inp) => {
-          inp.replaceWith(makeSpanFromInput(inp));
+        withScrollResync(() => {
+          document.querySelectorAll("input.cloze").forEach((inp) => {
+            inp.replaceWith(makeSpanFromInput(inp));
+          });
+
+          const spans = Array.from(document.querySelectorAll(".hideable"));
+          spans.sort(() => Math.random() - 0.5);
+          const toHide = Math.floor(spans.length * hideRate);
+
+          for (let i = 0; i < toHide; i++) {
+            const span = spans[i];
+            span.replaceWith(makeInputFromSpan(span));
+          }
+          resetProgress();
+          setupSentenceMode();
+          autoSizeAllInputs();
         });
-
-        const spans = Array.from(document.querySelectorAll(".hideable"));
-        spans.sort(() => Math.random() - 0.5);
-        const toHide = Math.floor(spans.length * hideRate);
-
-        for (let i = 0; i < toHide; i++) {
-          const span = spans[i];
-          span.replaceWith(makeInputFromSpan(span));
-        }
-        resetProgress();
-        setupSentenceMode();
-        autoSizeAllInputs();
       }
 
       function toggleAnswers() {
@@ -35760,24 +36280,28 @@
       }
 
       function revealAll() {
-        document.querySelectorAll("input.cloze").forEach((inp) => {
-          inp.value = inp.dataset.answer;
-          inp.classList.add("correct");
-          inp.readOnly = true;
+        withScrollResync(() => {
+          document.querySelectorAll("input.cloze").forEach((inp) => {
+            inp.value = inp.dataset.answer;
+            inp.classList.add("correct", "revealed");
+            inp.readOnly = true;
+          });
+          autoSizeAllInputs();
+          updateProgress();
         });
-        autoSizeAllInputs();
-        updateProgress();
       }
 
       function reset() {
-        document.querySelectorAll("input.cloze").forEach((inp) => {
-          inp.value = "";
-          inp.classList.remove("correct");
-          inp.readOnly = false;
-          inp.placeholder = "";
+        withScrollResync(() => {
+          document.querySelectorAll("input.cloze").forEach((inp) => {
+            inp.value = "";
+            inp.classList.remove("correct", "revealed");
+            inp.readOnly = false;
+            inp.placeholder = "";
+          });
+          autoSizeAllInputs();
+          resetProgress();
         });
-        autoSizeAllInputs();
-        resetProgress();
       }
 
       function updateProgress() {
@@ -35804,6 +36328,7 @@
           answers[id] = {
             value: inp.value,
             correct: inp.classList.contains("correct"),
+            revealed: inp.classList.contains("revealed"),
             readOnly: inp.readOnly,
           };
         });
@@ -35822,11 +36347,15 @@
           darkMode: document.body.classList.contains("dark-mode"),
           sentenceMode,
           currentSentenceIndex,
-          scrollY: window.scrollY,
+          scrollY:
+            isScrolling && scrollAnim
+              ? Math.round(scrollStartY + getLiveOffset())
+              : window.scrollY,
           currentScript,
           answers: clozeState.answers,
           hiddenIds: clozeState.hiddenIds,
           fontSize,
+          scrollSpeed,
           textColor: customTextColor,
           bgColor: customBgColor,
           clozeBgColor: customClozeBgColor,
@@ -35865,6 +36394,7 @@
               inp.value = saved.value || "";
               inp.readOnly = Boolean(saved.readOnly);
               inp.classList.toggle("correct", Boolean(saved.correct));
+              inp.classList.toggle("revealed", Boolean(saved.revealed));
             });
             autoSizeAllInputs();
           }
@@ -35887,6 +36417,9 @@
           if (typeof state.fontSize === "number") {
             applyFontSize(state.fontSize, true);
           }
+          if (typeof state.scrollSpeed === "number") {
+            applyScrollSpeed(state.scrollSpeed, true);
+          }
           if (state.textColor) {
             applyTextColor(state.textColor, true);
           }
@@ -35903,12 +36436,14 @@
       }
 
       function toggleMode() {
-        sentenceMode = !sentenceMode;
-        document.getElementById("btn-mode").textContent = sentenceMode
-          ? "Full Text Mode"
-          : "Sentence Mode";
-        setupSentenceMode();
-        saveState();
+        withScrollResync(() => {
+          sentenceMode = !sentenceMode;
+          document.getElementById("btn-mode").textContent = sentenceMode
+            ? "Full Text Mode"
+            : "Sentence Mode";
+          setupSentenceMode();
+          saveState();
+        });
       }
 
       function setupSentenceMode() {
