@@ -545,7 +545,7 @@ def extract_blocks(node, target_tags, depth=1):
 def main():
     parser = argparse.ArgumentParser(description="PaliMemorizer Builder")
     parser.add_argument('input', help="Input XML file")
-    parser.add_argument('--output', default='index.html', help="Output HTML file")
+    parser.add_argument('--output', default='patimokkha_cloze.html', help="Output HTML file")
     parser.add_argument('--hide-rate', type=float, default=0.18, help="Initial hide rate (0.0 to 1.0)")
     parser.add_argument('--tags', default='p,seg,l,verse,gatha', help="Comma-separated tags to extract")
     args = parser.parse_args()
