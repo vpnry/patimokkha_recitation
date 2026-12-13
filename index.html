@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <title>Bhikkhupātimokkha | Pāḷi Recitation &amp; Memorization</title>
     <script>
       (function () {
@@ -389,6 +391,56 @@
         }
       }
 
+      .download-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 22px;
+      }
+      .download-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 11px 20px;
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 600;
+        transition:
+          background-color 0.18s ease,
+          border-color 0.18s ease,
+          transform 0.18s ease;
+      }
+      .download-btn:hover {
+        background: var(--hover);
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+      .download-btn:active {
+        transform: translateY(0);
+      }
+      .download-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .download-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--accent);
+        flex-shrink: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .download-btn {
+          transition: none;
+        }
+        .download-btn:hover {
+          transform: none;
+        }
+      }
+
       .resources {
         border-top: 1px solid var(--border);
         padding-top: 20px;
@@ -424,6 +476,42 @@
         margin: 0;
         font-size: 0.8rem;
         color: var(--muted);
+      }
+      .offline-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px 12px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .offline-row[hidden] {
+        display: none;
+      }
+      .check-update-btn {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--accent);
+        font-family: var(--ui-font);
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 11px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+      .check-update-btn:hover:not(:disabled) {
+        background: var(--hover);
+        border-color: var(--accent);
+      }
+      .check-update-btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .check-update-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
 
       @media (max-width: 679px) {
@@ -545,6 +633,20 @@
             </div>
           </a>
         </section>
+
+        <div class="download-row">
+          <a
+            class="download-btn"
+            href="https://github.com/vpnry/patimokkha_recitation/archive/refs/heads/master.zip"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
+            </svg>
+            Download Repository (no audio)(.zip)
+          </a>
+        </div>
       </main>
 
       <footer class="resources">
@@ -572,6 +674,12 @@
           >
             GitHub Repository
           </a>
+        </div>
+        <div class="offline-row" id="offline-row" hidden>
+          <span id="offline-status">Caching for offline use…</span>
+          <button type="button" class="check-update-btn" id="btn-check-update">
+            Check for updates
+          </button>
         </div>
         <p class="dhamma-note">For free distribution only &middot; Dhammadāna</p>
       </footer>
@@ -637,5 +745,6 @@
         applyScheme();
       })();
     </script>
+    <script src="./sw-register.js" defer></script>
   </body>
 </html>

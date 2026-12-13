@@ -30,6 +30,8 @@ HTML_TEMPLATE = r"""<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <title>Bhikkhupātimokkha Recitation | Pāḷi · EN · VI</title>
     <script>
       (function () {
@@ -1894,6 +1896,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         updateScrollButton();
       })();
     </script>
+    <script src="./sw-register.js" defer></script>
   </body>
 </html>
 """
