@@ -260,7 +260,7 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
-        margin-top: 32px;
+        margin-top: 20px;
       }
 
       .card {
@@ -445,7 +445,7 @@
       }
 
       .install-guide {
-        margin-top: 22px;
+        margin-top: 20px;
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 14px;
@@ -656,6 +656,54 @@
           </p>
         </header>
 
+        <details class="install-guide" id="install-guide">
+          <summary>
+            <span>How to install &amp; use offline &middot; Hướng dẫn cài đặt ngoại tuyến</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+          </summary>
+          <div class="guide-content">
+            <div class="guide-intro">
+              <p class="guide-en">
+                Visiting this site online automatically caches all pages for offline use. When a new version is published, a reload banner appears automatically (or click <strong>Check for updates</strong> below).
+              </p>
+              <p class="guide-vi">
+                Khi truy cập trực tuyến, toàn bộ các trang sẽ được tự động lưu để dùng ngoại tuyến. Khi có phiên bản mới, thông báo tải lại sẽ tự xuất hiện (hoặc nhấn <strong>Check for updates</strong> bên dưới).
+              </p>
+            </div>
+            <div class="guide-grid">
+              <div class="guide-item">
+                <h3>iOS / iPadOS (Safari)</h3>
+                <p class="guide-en">
+                  Open this page in <strong>Safari</strong> &rarr; tap <strong>Share</strong> &rarr; select <strong>Add to Home Screen</strong> &rarr; tap <strong>Add</strong>.
+                </p>
+                <p class="guide-vi">
+                  Mở trang bằng <strong>Safari</strong> &rarr; nhấn <strong>Chia sẻ</strong> &rarr; chọn <strong>Thêm vào Màn hình chính</strong> &rarr; nhấn <strong>Thêm</strong>.
+                </p>
+              </div>
+              <div class="guide-item">
+                <h3>Android (Chrome / Edge)</h3>
+                <p class="guide-en">
+                  Tap the browser menu (<strong>&#8942;</strong>) &rarr; select <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                </p>
+                <p class="guide-vi">
+                  Nhấn menu trình duyệt (<strong>&#8942;</strong>) &rarr; chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>.
+                </p>
+              </div>
+              <div class="guide-item">
+                <h3>Desktop / Local ZIP</h3>
+                <p class="guide-en">
+                  Click the <strong>Install</strong> icon in the address bar (Chrome / Edge), or download the <code>.zip</code> below and open <code>index.html</code> anytime.
+                </p>
+                <p class="guide-vi">
+                  Nhấn biểu tượng <strong>Cài đặt</strong> trên thanh địa chỉ (Chrome / Edge), hoặc tải tệp <code>.zip</code> bên dưới và mở <code>index.html</code> bất cứ lúc nào.
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+
         <section class="card-grid" aria-label="Study and recitation tools">
           <a class="card" href="./patimokkha_ev_autoscroll.html">
             <div class="card-body">
@@ -729,54 +777,6 @@
             </div>
           </a>
         </section>
-
-        <details class="install-guide" id="install-guide">
-          <summary>
-            <span>How to install &amp; use offline &middot; Hướng dẫn cài đặt ngoại tuyến</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
-            </svg>
-          </summary>
-          <div class="guide-content">
-            <div class="guide-intro">
-              <p class="guide-en">
-                Visiting this site online automatically caches all pages for offline use. When a new version is published, a reload banner appears automatically (or click <strong>Check for updates</strong> below).
-              </p>
-              <p class="guide-vi">
-                Khi truy cập trực tuyến, toàn bộ các trang sẽ được tự động lưu để dùng ngoại tuyến. Khi có phiên bản mới, thông báo tải lại sẽ tự xuất hiện (hoặc nhấn <strong>Check for updates</strong> bên dưới).
-              </p>
-            </div>
-            <div class="guide-grid">
-              <div class="guide-item">
-                <h3>iOS / iPadOS (Safari)</h3>
-                <p class="guide-en">
-                  Open this page in <strong>Safari</strong> &rarr; tap <strong>Share</strong> &rarr; select <strong>Add to Home Screen</strong> &rarr; tap <strong>Add</strong>.
-                </p>
-                <p class="guide-vi">
-                  Mở trang bằng <strong>Safari</strong> &rarr; nhấn <strong>Chia sẻ</strong> &rarr; chọn <strong>Thêm vào Màn hình chính</strong> &rarr; nhấn <strong>Thêm</strong>.
-                </p>
-              </div>
-              <div class="guide-item">
-                <h3>Android (Chrome / Edge)</h3>
-                <p class="guide-en">
-                  Tap the browser menu (<strong>&#8942;</strong>) &rarr; select <strong>Install app</strong> or <strong>Add to Home screen</strong>.
-                </p>
-                <p class="guide-vi">
-                  Nhấn menu trình duyệt (<strong>&#8942;</strong>) &rarr; chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>.
-                </p>
-              </div>
-              <div class="guide-item">
-                <h3>Desktop / Local ZIP</h3>
-                <p class="guide-en">
-                  Click the <strong>Install</strong> icon in the address bar (Chrome / Edge), or download the <code>.zip</code> below and open <code>index.html</code> anytime.
-                </p>
-                <p class="guide-vi">
-                  Nhấn biểu tượng <strong>Cài đặt</strong> trên thanh địa chỉ (Chrome / Edge), hoặc tải tệp <code>.zip</code> bên dưới và mở <code>index.html</code> bất cứ lúc nào.
-                </p>
-              </div>
-            </div>
-          </div>
-        </details>
 
         <div class="download-row">
           <a
