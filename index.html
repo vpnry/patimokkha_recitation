@@ -6,6 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pātimokkha" />
     <title>Bhikkhupātimokkha | Pāḷi Recitation &amp; Memorization</title>
     <script>
       (function () {
@@ -441,6 +444,96 @@
         }
       }
 
+      .install-guide {
+        margin-top: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 18px;
+      }
+      .install-guide summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--text);
+        list-style: none;
+      }
+      .install-guide summary::-webkit-details-marker {
+        display: none;
+      }
+      .install-guide summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+      .install-guide summary svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--accent);
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .install-guide[open] summary svg {
+        transform: rotate(180deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .install-guide summary svg {
+          transition: none;
+        }
+      }
+      .guide-content {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .guide-intro {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.85rem;
+      }
+      .guide-intro p,
+      .guide-item p {
+        margin: 0;
+      }
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .guide-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+      .guide-item h3 {
+        margin: 0;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .guide-en {
+        color: var(--en-color);
+        opacity: 0.92;
+      }
+      .guide-vi {
+        color: var(--vi-color);
+        opacity: 0.92;
+      }
+
       .resources {
         border-top: 1px solid var(--border);
         padding-top: 20px;
@@ -522,6 +615,9 @@
         .card-grid {
           grid-template-columns: 1fr;
           margin-top: 24px;
+        }
+        .guide-grid {
+          grid-template-columns: 1fr;
         }
         .card {
           padding: 20px;
@@ -633,6 +729,54 @@
             </div>
           </a>
         </section>
+
+        <details class="install-guide" id="install-guide">
+          <summary>
+            <span>How to install &amp; use offline &middot; Hướng dẫn cài đặt ngoại tuyến</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+          </summary>
+          <div class="guide-content">
+            <div class="guide-intro">
+              <p class="guide-en">
+                Visiting this site online automatically caches all pages for offline use. When a new version is published, a reload banner appears automatically (or click <strong>Check for updates</strong> below).
+              </p>
+              <p class="guide-vi">
+                Khi truy cập trực tuyến, toàn bộ các trang sẽ được tự động lưu để dùng ngoại tuyến. Khi có phiên bản mới, thông báo tải lại sẽ tự xuất hiện (hoặc nhấn <strong>Check for updates</strong> bên dưới).
+              </p>
+            </div>
+            <div class="guide-grid">
+              <div class="guide-item">
+                <h3>iOS / iPadOS (Safari)</h3>
+                <p class="guide-en">
+                  Open this page in <strong>Safari</strong> &rarr; tap <strong>Share</strong> &rarr; select <strong>Add to Home Screen</strong> &rarr; tap <strong>Add</strong>.
+                </p>
+                <p class="guide-vi">
+                  Mở trang bằng <strong>Safari</strong> &rarr; nhấn <strong>Chia sẻ</strong> &rarr; chọn <strong>Thêm vào Màn hình chính</strong> &rarr; nhấn <strong>Thêm</strong>.
+                </p>
+              </div>
+              <div class="guide-item">
+                <h3>Android (Chrome / Edge)</h3>
+                <p class="guide-en">
+                  Tap the browser menu (<strong>&#8942;</strong>) &rarr; select <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                </p>
+                <p class="guide-vi">
+                  Nhấn menu trình duyệt (<strong>&#8942;</strong>) &rarr; chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>.
+                </p>
+              </div>
+              <div class="guide-item">
+                <h3>Desktop / Local ZIP</h3>
+                <p class="guide-en">
+                  Click the <strong>Install</strong> icon in the address bar (Chrome / Edge), or download the <code>.zip</code> below and open <code>index.html</code> anytime.
+                </p>
+                <p class="guide-vi">
+                  Nhấn biểu tượng <strong>Cài đặt</strong> trên thanh địa chỉ (Chrome / Edge), hoặc tải tệp <code>.zip</code> bên dưới và mở <code>index.html</code> bất cứ lúc nào.
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
 
         <div class="download-row">
           <a
