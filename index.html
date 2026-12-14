@@ -394,56 +394,6 @@
         }
       }
 
-      .download-row {
-        display: flex;
-        justify-content: center;
-        margin-top: 22px;
-      }
-      .download-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        padding: 11px 20px;
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--text);
-        border: 1px solid var(--border);
-        text-decoration: none;
-        font-size: 0.92rem;
-        font-weight: 600;
-        transition:
-          background-color 0.18s ease,
-          border-color 0.18s ease,
-          transform 0.18s ease;
-      }
-      .download-btn:hover {
-        background: var(--hover);
-        border-color: var(--accent);
-        transform: translateY(-1px);
-      }
-      .download-btn:active {
-        transform: translateY(0);
-      }
-      .download-btn:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      .download-btn svg {
-        width: 18px;
-        height: 18px;
-        fill: var(--accent);
-        flex-shrink: 0;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .download-btn {
-          transition: none;
-        }
-        .download-btn:hover {
-          transform: none;
-        }
-      }
-
       .install-guide {
         margin-top: 20px;
         background: var(--surface);
@@ -470,18 +420,25 @@
         outline-offset: 4px;
         border-radius: 6px;
       }
+      .guide-summary-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
       .install-guide summary svg {
         width: 18px;
         height: 18px;
         fill: var(--accent);
         flex-shrink: 0;
+      }
+      .guide-chevron {
         transition: transform 0.18s ease;
       }
-      .install-guide[open] summary svg {
+      .install-guide[open] .guide-chevron {
         transform: rotate(180deg);
       }
       @media (prefers-reduced-motion: reduce) {
-        .install-guide summary svg {
+        .guide-chevron {
           transition: none;
         }
       }
@@ -524,6 +481,17 @@
         font-size: 0.84rem;
         font-weight: 700;
         color: var(--accent);
+      }
+      .guide-item a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        font-weight: 500;
+      }
+      .guide-item a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
       }
       .guide-en {
         color: var(--en-color);
@@ -658,8 +626,15 @@
 
         <details class="install-guide" id="install-guide">
           <summary>
-            <span>How to install &amp; use offline &middot; Hướng dẫn cài đặt ngoại tuyến</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+            <span class="guide-summary-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm-1 8V6h2v4h3l-4 4-4-4h3zm6 7H7v-2h10v2z"
+                />
+              </svg>
+              <span>How to install &amp; use offline &middot; Hướng dẫn cài đặt ngoại tuyến</span>
+            </span>
+            <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
             </svg>
           </summary>
@@ -694,10 +669,22 @@
               <div class="guide-item">
                 <h3>Desktop / Local ZIP</h3>
                 <p class="guide-en">
-                  Click the <strong>Install</strong> icon in the address bar (Chrome / Edge), or download the <code>.zip</code> below and open <code>index.html</code> anytime.
+                  Click the <strong>Install</strong> icon in the address bar (Chrome / Edge), or
+                  <a
+                    href="https://github.com/vpnry/patimokkha_recitation/archive/refs/heads/master.zip"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >download the repo (.zip, no audio)</a>
+                  and open <code>index.html</code> anytime.
                 </p>
                 <p class="guide-vi">
-                  Nhấn biểu tượng <strong>Cài đặt</strong> trên thanh địa chỉ (Chrome / Edge), hoặc tải tệp <code>.zip</code> bên dưới và mở <code>index.html</code> bất cứ lúc nào.
+                  Nhấn biểu tượng <strong>Cài đặt</strong> trên thanh địa chỉ (Chrome / Edge), hoặc
+                  <a
+                    href="https://github.com/vpnry/patimokkha_recitation/archive/refs/heads/master.zip"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >tải kho lưu trữ (.zip, không gồm âm thanh)</a>
+                  và mở <code>index.html</code> bất cứ lúc nào.
                 </p>
               </div>
             </div>
@@ -777,20 +764,6 @@
             </div>
           </a>
         </section>
-
-        <div class="download-row">
-          <a
-            class="download-btn"
-            href="https://github.com/vpnry/patimokkha_recitation/archive/refs/heads/master.zip"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
-            </svg>
-            Download Repository (no audio)(.zip)
-          </a>
-        </div>
       </main>
 
       <footer class="resources">
@@ -801,14 +774,6 @@
             rel="noopener noreferrer"
           >
             Recitation Audio MP3 (Sayadaw U Kovida)
-          </a>
-          <span aria-hidden="true">&middot;</span>
-          <a
-            href="https://github.com/vpnry/patimokkha_recitation/archive/refs/heads/master.zip"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            E-books (EPUB / PRC / DOCX)
           </a>
           <span aria-hidden="true">&middot;</span>
           <a
