@@ -1,12 +1,15 @@
-const CACHE_NAME = "patimokkha-offline-v1";
-const PRECACHE_PATHS = [
-  "./",
+const CACHE_NAME = "patimokkha-offline-v2";
+const PRECACHE_ASSETS = [
   "./index.html",
   "./patimokkha_cloze.html",
   "./patimokkha_ev_autoscroll.html",
   "./sw-register.js",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./favicon-32x32.png",
+  "./apple-touch-icon.png",
+  "./icon-192.png",
+  "./icon-512.png",
 ];
 
 function resolveUrl(relPath) {
@@ -20,6 +23,16 @@ function canonicalizeUrl(urlStr) {
   return url.href;
 }
 
+function buffersEqual(a, b) {
+  if (a.byteLength !== b.byteLength) return false;
+  const viewA = new Uint8Array(a);
+  const viewB = new Uint8Array(b);
+  for (let i = 0; i < viewA.length; i += 1) {
+    if (viewA[i] !== viewB[i]) return false;
+  }
+  return true;
+}
+
 async function responsesDiffer(oldRes, newRes) {
   if (!oldRes) return false;
 
@@ -27,11 +40,11 @@ async function responsesDiffer(oldRes, newRes) {
   const newEtag = newRes.headers.get("etag");
   if (oldEtag && newEtag) {
     if (oldEtag === newEtag) return false;
-    const [oldBody, newBody] = await Promise.all([
-      oldRes.clone().text(),
-      newRes.clone().text(),
+    const [oldBuf, newBuf] = await Promise.all([
+      oldRes.clone().arrayBuffer(),
+      newRes.clone().arrayBuffer(),
     ]);
-    return oldBody !== newBody;
+    return !buffersEqual(oldBuf, newBuf);
   }
 
   const oldLM = oldRes.headers.get("last-modified");
@@ -42,11 +55,11 @@ async function responsesDiffer(oldRes, newRes) {
     return false;
   }
 
-  const [oldBody, newBody] = await Promise.all([
-    oldRes.clone().text(),
-    newRes.clone().text(),
+  const [oldBuf, newBuf] = await Promise.all([
+    oldRes.clone().arrayBuffer(),
+    newRes.clone().arrayBuffer(),
   ]);
-  return oldBody !== newBody;
+  return !buffersEqual(oldBuf, newBuf);
 }
 
 async function broadcast(payload) {
@@ -91,16 +104,8 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      const uniqueTargets = [
-        "./index.html",
-        "./patimokkha_cloze.html",
-        "./patimokkha_ev_autoscroll.html",
-        "./sw-register.js",
-        "./manifest.webmanifest",
-        "./icon.svg",
-      ];
       await Promise.all(
-        uniqueTargets.map(async (rel) => {
+        PRECACHE_ASSETS.map(async (rel) => {
           const href = resolveUrl(rel);
           const res = await fetch(new Request(href, { cache: "no-cache" }));
           if (!res || !res.ok || res.type === "opaque") {
@@ -183,19 +188,11 @@ self.addEventListener("message", (event) => {
     event.waitUntil(
       (async () => {
         const cache = await caches.open(CACHE_NAME);
-        const targets = [
-          "./index.html",
-          "./patimokkha_cloze.html",
-          "./patimokkha_ev_autoscroll.html",
-          "./sw-register.js",
-          "./manifest.webmanifest",
-          "./icon.svg",
-        ];
         let anyChanged = false;
         let successCount = 0;
 
         await Promise.all(
-          targets.map(async (rel) => {
+          PRECACHE_ASSETS.map(async (rel) => {
             try {
               const result = await revalidateUrl(resolveUrl(rel), cache, false);
               if (result) {

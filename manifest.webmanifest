@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Bhikkhupātimokkha — Pāḷi Recitation & Memorizer",
   "short_name": "Pātimokkha",
   "description": "Offline Pāḷi Pātimokkha recitation with English & Vietnamese meanings and cloze memorizer.",
@@ -9,10 +10,34 @@
   "theme_color": "#000000",
   "icons": [
     {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
