@@ -568,7 +568,8 @@ Ime kho panāyasmanto sekhiyā dhammā uddesaṃ āgacchanti.
 *Ujjagghikasikkhāpadaṃ*
 **11**. Na ujjagghikāya antaraghare gamissāmīti sikkhā karaṇīyā.
 **12**. Na ujjagghikāya antaraghare nisīdissāmīti sikkhā karaṇīyā.
-Uccasaddasikkhāpadaṃ
+
+*Uccasaddasikkhāpadaṃ*
 **13**. Appasaddo antaraghare gamissāmīti sikkhā karaṇīyā.
 **14**. Appasaddo  antaraghare nisīdissāmīti sikkhā karaṇīyā.
 

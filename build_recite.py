@@ -4121,7 +4121,7 @@ def build_html(xml_path: Path, out_path: Path, cache_dir: Path | None) -> None:
         )
         entries_html.append(entry_html)
 
-    assert rule_name_count == 207, f"Expected 207 rule names, got {rule_name_count}"
+    assert rule_name_count == 208, f"Expected 208 rule names, got {rule_name_count}"
     assert subhead_count == 9, f"Expected 9 subheads, got {subhead_count}"
     assert not num_mismatches, f"Found rule number mismatches: {num_mismatches}"
 
