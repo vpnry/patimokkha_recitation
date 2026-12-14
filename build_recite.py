@@ -1060,7 +1060,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     </dialog>
 
     <main class="reader" id="reader">
-      <details open class="recite-note" id="recite-note">
+      <details class="recite-note" id="recite-note">
         <summary>Note / Lưu ý</summary>
         <p class="recite-note-en">
           The English and Vietnamese translations (originally from
