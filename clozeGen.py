@@ -526,7 +526,13 @@ def extract_blocks(node, target_tags, depth=1):
             # tail text belongs to the parent flow conceptually, always include it
             if child.tail:
                 res.append((child.tail, in_foreign))
-        return res
+        merged = []
+        for txt, inf in res:
+            if merged and merged[-1][1] == inf:
+                merged[-1] = (merged[-1][0] + txt, inf)
+            else:
+                merged.append((txt, inf))
+        return [(re.sub(r'\s+', ' ', t), inf) for t, inf in merged if t]
 
     if node.tag == 'div':
         for child in node:
@@ -565,7 +571,7 @@ def main():
     target_tags = set(tag.strip() for tag in args.tags.split(','))
     blocks = extract_blocks(tree, target_tags)
 
-    pali_word_re = re.compile(r'([a-zA-ZāīūṃṅñṭḍḷĀĪŪṂṄÑṬḌḶ]+)')
+    pali_word_re = re.compile(r'([a-zA-ZāīūṃṅñṭḍṇḷĀĪŪṂṄÑṬḌṆḶ]+)')
     candidates = []
     html_chunks =[]
 
