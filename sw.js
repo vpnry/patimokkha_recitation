@@ -1,8 +1,9 @@
-const CACHE_NAME = "patimokkha-offline-v2";
+const CACHE_NAME = "patimokkha-offline-v3";
 const PRECACHE_ASSETS = [
   "./index.html",
   "./patimokkha_cloze.html",
   "./patimokkha_ev_autoscroll.html",
+  "./pubbakaranadividhi.html",
   "./sw-register.js",
   "./manifest.webmanifest",
   "./icon.svg",
