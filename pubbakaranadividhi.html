@@ -430,6 +430,20 @@
         font-weight: 700;
       }
 
+      .calendar-figure {
+        margin: 0 0 1.5em;
+        padding: 8px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .calendar-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+
       .entry-book {
         text-align: center;
         margin-top: 0.4em;
@@ -867,6 +881,9 @@
           max-width: none;
           padding: 0;
         }
+        .calendar-figure {
+          break-inside: avoid;
+        }
         html[data-focus] .turn {
           opacity: 1 !important;
         }
@@ -1047,6 +1064,16 @@
     </dialog>
 
     <main class="reader" id="reader">
+      <figure class="calendar-figure">
+        <img
+          class="calendar-img"
+          src="./uposatha_2027.jpg"
+          alt="B.E. 2570 - 71 Uposatha Calendar (C.E. 2027) showing Hemanta, Gimhāna, and Vassāna Uposatha dates and Rains Retreat start and end dates"
+          width="1600"
+          height="1122"
+          fetchpriority="high"
+        />
+      </figure>
       <div class="entry entry-book" id="sec-0">
         <h1 class="pali"><strong>Saṅghuposatha-Pubbakaraṇādividhi</strong></h1>
       </div>
