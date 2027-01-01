@@ -1,41 +1,64 @@
-# Bhikkhu pātimokkha pāḷi recitation
+# Bhikkhupātimokkha — Pāḷi Recitation & Memorization
 
-## Download links
+Offline-ready Bhikkhupātimokkha recitation, cloze memorization, and Sangha Uposatha preliminaries web app with English & Vietnamese reference meanings, 17 Pāḷi scripts, and hands-free auto-scroll.
 
-### 1. Download recitation audio
+- **Live Web:** https://bp.tipitakapali.org
+- **Repository:** https://github.com/vpnry/patimokkha_recitation
 
-+ [mp3 files](https://github.com/vpnry/patimokkha_recitation/releases/download/v0.0.1/Patimokkha_recitation_SydUKovida.zip) (**~182 MB**: mp3, 48000 Hz, stereo, fltp, 320 kb/s).
+## Pages
 
+| Page | Description |
+| --- | --- |
+| [`index.html`](index.html) | Home page, offline installation guide, and update checker |
+| [`patimokkha_ev_autoscroll.html`](patimokkha_ev_autoscroll.html) | **Pātimokkha Recitation & Meanings** — Hands-free Pāḷi recitation with optional English & Vietnamese meanings, tap-to-peek, hideable rule names, and section navigation |
+| [`patimokkha_cloze.html`](patimokkha_cloze.html) | **Pātimokkha Cloze Memorizer** — Active-recall fill-in-the-blank practice with adjustable hide rate, sentence mode, instant reveal, and smooth auto-scroll |
+| [`pubbakaranadividhi.html`](pubbakaranadividhi.html) | **Saṅghuposatha-Pubbakaraṇādividhi** — Pucchā · Vissajjana question-and-answer liturgy for the Sangha Uposatha preliminaries (*Pubbakaraṇa*, *Pubbakicca*, *Pattakalla*), including the 2027 Uposatha calendar and role focus |
 
-### 2. Download e-books
+## Features
 
-+ [e-books](https://github.com/vpnry/patimokkha_recitation/archive/refs/heads/master.zip) (**~173 KB** one zip file contains epub, prc, docx file).
+- **Offline PWA Support:** Automatically precaches all pages, assets, and icons via Service Worker (`sw.js`) for full offline use, with automatic update detection and a manual *Check for updates* button.
+- **English & Vietnamese Meanings:** Toggle `Off` / `EN` / `VI` / `EN+VI`, or tap any entry while `Off` to peek.
+- **Cloze Memorizer:** Adjustable hide rate, per-rule or full reveal, sentence-by-sentence mode, and saved progress.
+- **Sangha Uposatha Preliminaries:** Pucchā / Vissajjana role focus (`F`) and 2027 Uposatha calendar.
+- **17 Pāḷi Scripts:** Instant transliteration between Roman, Sinhala, Devanagari, Thai, Lao, Myanmar, Khmer, Bengali, Gurmukhi, Tai Tham, Gujarati, Telugu, Kannada, Malayalam, Brahmi, Tibetan, and Cyrillic.
+- **Hands-Free Recitation:** Smooth auto-scroll (`Space` play/pause, `-` / `+` speed) with Screen Wake Lock, adjustable font size, text alignment, section drawer TOC, and Light / OLED Dark theme.
 
----
+## Offline Installation
 
-## Info
+Visiting https://bp.tipitakapali.org online automatically caches all pages for offline use:
 
-### the recitation audio
+- **iOS / iPadOS (Safari):** Open the site in Safari → **Share** → **Add to Home Screen**.
+- **Android (Chrome / Edge):** Tap the browser menu (**⋮**) → **Install app** or **Add to Home screen**.
+- **Desktop:** Click the **Install** icon in the address bar (Chrome / Edge), or download the repository and open `index.html` locally.
 
-This is a **bhikkhupātimokkhapāḷi** recitation in 2015 (slow speed version) by *Venerable Sayadaw U Kovida* (Myanmar).
+## Downloads (Audio & E-books)
 
-For learning purposes, the recording was later divided into 07 files for 07 days (Sunday, Monday, ..., Saturday). (I have received these files from *Ven. U Kāruṇika*.)
+### 1. Recitation Audio (MP3)
 
-### the e-book
+- [Patimokkha_recitation_SydUKovida.zip](https://github.com/vpnry/patimokkha_recitation/releases/download/v0.0.1/Patimokkha_recitation_SydUKovida.zip) (**~182 MB**: mp3, 48000 Hz, stereo, fltp, 320 kb/s).
+- This is a **bhikkhupātimokkhapāḷi** recitation in 2015 (slow speed version) by *Venerable Sayadaw U Kovida* (Myanmar).
+- For learning purposes, the recording was later divided into 07 files for 07 days (Sunday, Monday, …, Saturday), received from *Ven. U Kāruṇika*.
 
-The Roman pāḷi text is from [this VRI version](https://www.tipitaka.org/romn/cscd/vin04t.nrf0.xml).
+### 2. E-books (EPUB, PRC, DOCX)
 
-Pāḷi syllable splitting lines are generated using this [palieasyread](https://github.com/vpnry/palieasyread).
+- [patimokkha_recitation-master.zip](https://github.com/vpnry/patimokkha_recitation/archive/refs/heads/master.zip) (**~173 KB** repository archive containing `epub`, `prc`, and `docx` files).
+- Pāḷi syllable-splitting lines are generated using [palieasyread](https://github.com/vpnry/palieasyread).
 
+> **Note:** The syllable-splitting lines may not be 100% perfect, but they can be helpful for beginners to follow along with the chanting audio by the Sayadaw. *When you are familiar with the pronunciation and rhythm, it is better to use the normal writing words directly.*
 
-> **Note**: The syllable spliting lines may not be 100% perfect, but it can be helpful for beginners to follow along the chanting audio by the Sayadaw.
-> 
-> *When you are pretty familiar with the pronunciation and rhythm, it is better to use the normal writing words directly*.
+![PRC file on Kindle app](Bhikkhu_patimokkhapali_recitation_kindle.jpg)
 
-![PCR file on Kindle app ](Bhikkhu_patimokkhapali_recitation_kindle.jpg)
+## Sources & Credits
 
+- **Roman Pāḷi Text (VRI):** https://www.tipitaka.org/romn/cscd/vin04t.nrf0.xml
+- **English & Vietnamese Translations:** https://tipitakapali.org/book/vin04t.nrf/1 (AI-generated via epitaka.org)
+- **Syllable Splitting (E-books):** https://github.com/vpnry/palieasyread
+- **Pāḷi Script Converter:** https://github.com/Path-Nirvana-Foundation/pali-script-converter by **Path Nirvana Foundation**, used under the [Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/) license.
 
-## Notes
+> **Note:** All English and Vietnamese translations are generated by AI for reference only; they may contain inaccuracies and are not authoritative.
 
-+ These dhamma materials should be used **for free distribution only.** They are **not** published for commercial use.
+## License & Distribution
 
+- **Dhammadāna:** These Dhamma materials are for **free distribution only** and must not be used for commercial purposes.
+- **Files including the Pāḷi Script Converter (`CC BY-NC-SA 4.0`):** Only the files and distributions that include the embedded Pāḷi script converter by Path Nirvana Foundation (`patimokkha_ev_autoscroll.html`, `patimokkha_cloze.html`, `pubbakaranadividhi.html`, and `build_recite.py`) are licensed under the **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)** license. Any adaptations or redistributions that include this script must credit the original authors/sources and be shared under the same CC BY-NC-SA 4.0 license.
+- **Other project materials:** The CC BY-NC-SA 4.0 license (and its ShareAlike requirement) does **not** apply to the rest of the project (such as the e-books, audio recordings, or files/adaptations that do not include the Pāḷi script converter).

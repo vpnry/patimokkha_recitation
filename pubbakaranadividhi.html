@@ -317,6 +317,26 @@
         font-size: 0.85rem;
         color: var(--text);
       }
+      .setting-label-row {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .setting-link {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .setting-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .setting-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
       .setting-value {
         font-size: 0.82rem;
         color: var(--muted);
@@ -981,7 +1001,15 @@
       </div>
 
       <div class="setting-group">
-        <label class="setting-label" for="script-select">Pāḷi Script</label>
+        <div class="setting-label-row">
+          <label class="setting-label" for="script-select">Pāḷi Script</label>
+          <a
+            class="setting-link"
+            href="https://github.com/Path-Nirvana-Foundation/pali-script-converter"
+            target="_blank"
+            rel="noopener noreferrer"
+          >[Converter]</a>
+        </div>
         <select class="setting-select" id="script-select">
           <option value="ro">Roman</option>
           <option value="si">Sinhala - සිංහල</option>
